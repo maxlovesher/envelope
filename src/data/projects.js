@@ -461,6 +461,52 @@ export const projects = [
     links: [],
   },
   {
+    slug: 'block-em',
+    tint: '#fde2c4',
+    name: "Block 'Em",
+    kind: 'Chrome extension',
+    area: 'Web',
+    tagline: 'See where clothes are made while you shop, and hide or cross out products from countries you choose.',
+    description:
+      'Reads the country of origin for every product while you browse a shop, labels each item “Made in …”, and removes or crosses out products made in countries you have chosen to avoid. Zara and H&M work out of the box; any other shop can be switched on one site at a time.',
+    tags: ['Chrome extension', 'JavaScript', 'Manifest V3'],
+    stats: [
+      { value: '2', label: 'Stores supported out of the box: Zara and H&M' },
+      { value: '7 days', label: 'How long each product’s origin is cached' },
+      { value: '2 at a time', label: 'Product pages looked up as you scroll' },
+      { value: '0', label: 'Bytes sent anywhere: no accounts, no tracking' },
+    ],
+    highlights: [
+      {
+        title: 'A label on every product',
+        text: 'Listing pages get a small “MADE IN …” tag on each item. Products from a blocked country are removed, or crossed out with a red X if you prefer.',
+      },
+      {
+        title: 'Honest about mixed origins',
+        text: 'Some products list several countries, and the one you receive comes from one of them. Those get an amber “Partly made in …” label, and you can choose to hide them too.',
+      },
+      {
+        title: 'Works on almost any shop',
+        text: 'A generic detector reads the origin wherever a product page states it, tested on Myntra and AJIO. You switch it on per site, and it only ever gets access to the sites you enable.',
+      },
+      {
+        title: 'Your list, your choice',
+        text: 'Add or remove countries from the popup at any time, pick remove or cross out, toggle labels, and see counts for the current page. Product pages show a banner with where the item is made.',
+      },
+    ],
+    how: [
+      'Find product cards: a link with a photo, inside the smallest box that also shows a price.',
+      'As each card nears the screen, fetch its product page, two at a time.',
+      'Read the origin from schema.org product data, visible “Made in” or “Country of Origin” text, or origin fields in the page’s embedded JSON.',
+      'Check it is a real country (“P.R.C.” becomes China, “Viet Nam” becomes Vietnam), ignore phrases that only look like origins, and cache the result for 7 days.',
+    ],
+    stack: ['JavaScript', 'Chrome Extensions', 'Manifest V3', 'schema.org', 'JSON-LD'],
+    notes:
+      'It only works where a shop’s product page states a country. Indian shops are required to show it, so they usually work; many US shops only say “Imported”, so there is nothing to filter. Card detection on unfamiliar shops is heuristic.',
+    status: 'Version 1.3.0, packaged for the Chrome Web Store',
+    links: [],
+  },
+  {
     slug: 'glucotwin',
     tint: '#f6cfcf',
     name: 'GlucoTwin',
